@@ -26,11 +26,11 @@ const stackCategories = [
     barColor: "#a78bfa",
     items: [
       { name: "Node.js", level: 93 },
-      { name: "Express.js", level: 90 },
-      { name: "Laravel", level: 88 },
+      { name: "NestJS", level: 92 },
+      { name: "Express.js", level: 88 },
+      { name: "Laravel", level: 85 },
       { name: "REST APIs", level: 95 },
       { name: "GraphQL", level: 78 },
-      { name: "PHP", level: 85 },
     ],
   },
   {
@@ -73,21 +73,21 @@ const stackCategories = [
     dot: "bg-pink-400",
     barColor: "#f472b6",
     items: [
+      { name: "FHIR R4", level: 90 },
       { name: "OpenAI API", level: 88 },
-      { name: "ChatGPT APIs", level: 88 },
       { name: "Stripe", level: 85 },
+      { name: "X12 / EDI", level: 86 },
       { name: "Webhooks", level: 90 },
       { name: "OAuth", level: 88 },
-      { name: "Slack API", level: 80 },
     ],
   },
 ];
 
 // Marquee of all tech names
 const allTech = [
-  "React", "Next.js", "Angular", "TypeScript", "Vue.js", "Node.js",
-  "Laravel", "Express.js", "MongoDB", "MySQL", "PostgreSQL", "Redis",
-  "AWS", "Docker", "OpenAI", "ChatGPT", "Stripe", "Tailwind CSS",
+  "React", "Next.js", "Angular", "TypeScript", "NestJS", "Node.js",
+  "FHIR R4", "Express.js", "MongoDB", "PostgreSQL", "Prisma", "Redis",
+  "AWS", "Docker", "OpenAI", "X12 EDI", "Stripe", "Tailwind CSS",
   "GraphQL", "REST APIs", "CI/CD", "Linux", "Vercel", "JWT", "Nginx",
 ];
 

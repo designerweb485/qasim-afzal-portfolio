@@ -7,9 +7,9 @@ const services = [
         <rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/>
       </svg>
     ),
-    title: "Full-Stack SaaS Development",
-    desc: "End-to-end SaaS platforms built for scale — from auth and billing to dashboards and analytics.",
-    outcomes: ["Multi-tenant architecture", "Stripe billing integration", "Role-based access control"],
+    title: "Full-Stack SaaS & web products",
+    desc: "End-to-end products — auth, billing, dashboards, and multi-tenant setups. Same muscle used on client apps like Tradin, ACSAS, and CurvyEgg.",
+    outcomes: ["Multi-tenant SaaS", "Stripe & onboarding flows", "Production deploys"],
     accent: "violet",
     tag: "SAAS",
     glow: "hover:shadow-violet-500/10",
@@ -17,25 +17,12 @@ const services = [
   {
     icon: (
       <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
-        <path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/>
-      </svg>
-    ),
-    title: "AI Integration & Automation",
-    desc: "Embed ChatGPT, OpenAI, and custom AI pipelines into your product to automate workflows and unlock intelligence.",
-    outcomes: ["ChatGPT API integration", "Automated pipelines", "Custom AI workflows"],
-    accent: "cyan",
-    tag: "AI",
-    glow: "hover:shadow-cyan-500/10",
-  },
-  {
-    icon: (
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
         <path d="M18 20V10"/><path d="M12 20V4"/><path d="M6 20v-6"/>
       </svg>
     ),
-    title: "API Development & Integrations",
-    desc: "Rock-solid REST and GraphQL APIs. Third-party integrations that are reliable, documented, and maintainable.",
-    outcomes: ["REST & GraphQL APIs", "Third-party connectors", "Webhook systems"],
+    title: "APIs & integrations",
+    desc: "NestJS / Node APIs, webhooks, and third-party connectors that stay maintainable in production.",
+    outcomes: ["REST APIs", "Partner integrations", "Webhooks & jobs"],
     accent: "emerald",
     tag: "BACKEND",
     glow: "hover:shadow-emerald-500/10",
@@ -47,8 +34,8 @@ const services = [
       </svg>
     ),
     title: "React, Next.js & Angular",
-    desc: "High-performance frontend applications with modern DX, SSR/SSG, and pixel-perfect UIs that convert.",
-    outcomes: ["Server-side rendering", "Core Web Vitals optimized", "Component libraries"],
+    desc: "Frontends that match the product — from marketing sites to complex app UIs (including Angular EHR work).",
+    outcomes: ["React / Next.js", "Angular apps", "Design-system UIs"],
     accent: "blue",
     tag: "FRONTEND",
     glow: "hover:shadow-blue-500/10",
@@ -56,35 +43,15 @@ const services = [
   {
     icon: (
       <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
-        <path d="M14.5 10c-.83 0-1.5-.67-1.5-1.5v-5c0-.83.67-1.5 1.5-1.5s1.5.67 1.5 1.5v5c0 .83-.67 1.5-1.5 1.5z"/>
-        <path d="M20.5 10H19V8.5c0-.83.67-1.5 1.5-1.5s1.5.67 1.5 1.5-.67 1.5-1.5 1.5z"/>
-        <path d="M9.5 14c.83 0 1.5.67 1.5 1.5v5c0 .83-.67 1.5-1.5 1.5S8 21.33 8 20.5v-5c0-.83.67-1.5 1.5-1.5z"/>
-        <path d="M3.5 14H5v1.5c0 .83-.67 1.5-1.5 1.5S2 16.33 2 15.5 2.67 14 3.5 14z"/>
-        <path d="M14 14.5c0-.83.67-1.5 1.5-1.5h5c.83 0 1.5.67 1.5 1.5s-.67 1.5-1.5 1.5h-5c-.83 0-1.5-.67-1.5-1.5z"/>
-        <path d="M15.5 19H14v1.5c0 .83.67 1.5 1.5 1.5s1.5-.67 1.5-1.5-.67-1.5-1.5-1.5z"/>
-        <path d="M10 9.5C10 8.67 9.33 8 8.5 8h-5C2.67 8 2 8.67 2 9.5S2.67 11 3.5 11h5c.83 0 1.5-.67 1.5-1.5z"/>
-        <path d="M8.5 5H10V3.5C10 2.67 9.33 2 8.5 2S7 2.67 7 3.5 7.67 5 8.5 5z"/>
+        <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
       </svg>
     ),
-    title: "Laravel & Vue.js Development",
-    desc: "Robust backend systems and full-stack Laravel applications. Clean, tested, and ready for production traffic.",
-    outcomes: ["Laravel APIs & backends", "Vue.js SPAs", "Database design"],
+    title: "Healthcare systems (specialty)",
+    desc: "Current focus at Medsynthea: FHIR, EHR, RCM, and EDI-style integrations — on top of a general full-stack base.",
+    outcomes: ["FHIR R4", "EHR / RCM flows", "X12 / payer integrations"],
     accent: "pink",
-    tag: "LARAVEL",
+    tag: "HEALTHCARE",
     glow: "hover:shadow-pink-500/10",
-  },
-  {
-    icon: (
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
-        <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>
-      </svg>
-    ),
-    title: "Performance Optimization",
-    desc: "Slow app? I diagnose and fix. Lighthouse scores, query optimization, bundle sizes — all measurable improvements.",
-    outcomes: ["40%+ speed improvements", "Database query tuning", "CDN & caching setup"],
-    accent: "orange",
-    tag: "PERFORMANCE",
-    glow: "hover:shadow-orange-500/10",
   },
 ];
 
@@ -133,12 +100,12 @@ export default function Services() {
             <span className="gradient-text-violet">build for you</span>
           </h2>
           <p className="text-slate-400 text-lg max-w-2xl">
-            Premium engineering services, not generic freelancing. Every engagement is outcome-driven.
+            Broad full-stack delivery — with healthcare as a current specialty, not the only story.
           </p>
         </div>
 
         {/* Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
           {services.map((s, i) => {
             const a = accentMap[s.accent];
             return (

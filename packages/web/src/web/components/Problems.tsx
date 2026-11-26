@@ -2,60 +2,46 @@ import { useEffect, useRef } from "react";
 
 const problems = [
   {
-    icon: "⚡",
-    title: "Slow Web Applications",
-    desc: "Performance bottlenecks killing conversions? I diagnose and resolve render-blocking, query, and infra issues.",
-    tag: "PERFORMANCE",
-    tagColor: "text-orange-400 bg-orange-400/10 border-orange-400/20",
-  },
-  {
     icon: "🚀",
-    title: "SaaS MVP Development",
-    desc: "Need to ship fast without sacrificing quality? I build production-ready MVPs in weeks, not months.",
+    title: "SaaS & product builds",
+    desc: "Need a real product — auth, billing, dashboards, multi-tenant — not a demo. I ship production SaaS and client web apps.",
     tag: "SAAS",
     tagColor: "text-violet-400 bg-violet-400/10 border-violet-400/20",
   },
   {
-    icon: "🤖",
-    title: "AI Integration Challenges",
-    desc: "Struggling to embed AI into your product? I integrate OpenAI, automation pipelines, and custom AI workflows.",
-    tag: "AI",
-    tagColor: "text-cyan-400 bg-cyan-400/10 border-cyan-400/20",
-  },
-  {
     icon: "🔗",
-    title: "Complex API Integrations",
-    desc: "Third-party APIs not playing nice? I build reliable, fault-tolerant integration layers.",
+    title: "APIs & third-party integrations",
+    desc: "Payments, webhooks, partner APIs, or internal services that must stay reliable under load.",
     tag: "BACKEND",
     tagColor: "text-emerald-400 bg-emerald-400/10 border-emerald-400/20",
   },
   {
-    icon: "🏗️",
-    title: "Legacy System Modernization",
-    desc: "Old codebase holding you back? I modernize and migrate without breaking what's working.",
-    tag: "MIGRATION",
+    icon: "💻",
+    title: "Modern frontend delivery",
+    desc: "React, Next.js, or Angular apps that are fast, maintainable, and ready for real users.",
+    tag: "FRONTEND",
+    tagColor: "text-cyan-400 bg-cyan-400/10 border-cyan-400/20",
+  },
+  {
+    icon: "🏥",
+    title: "Healthcare systems & data",
+    desc: "FHIR, EHR, RCM, and EDI-style workflows when the domain is healthcare — my current production focus.",
+    tag: "HEALTHCARE",
     tagColor: "text-pink-400 bg-pink-400/10 border-pink-400/20",
   },
   {
-    icon: "🗄️",
-    title: "Database Optimization",
-    desc: "Slow queries causing timeouts? I optimize schemas, indexes, and queries for millions of records.",
-    tag: "DATABASE",
+    icon: "🤖",
+    title: "AI in real workflows",
+    desc: "OpenAI and automation that fit a product (e.g. clinical notes) — with human review, not hype demos.",
+    tag: "AI",
+    tagColor: "text-orange-400 bg-orange-400/10 border-orange-400/20",
+  },
+  {
+    icon: "🏗️",
+    title: "Legacy → modern stack",
+    desc: "Migrate or rebuild older systems without freezing the business — incremental, production-safe changes.",
+    tag: "MIGRATION",
     tagColor: "text-amber-400 bg-amber-400/10 border-amber-400/20",
-  },
-  {
-    icon: "🔥",
-    title: "Production Troubleshooting",
-    desc: "Fires burning in prod? I diagnose and fix critical issues fast — with minimal downtime.",
-    tag: "DEVOPS",
-    tagColor: "text-red-400 bg-red-400/10 border-red-400/20",
-  },
-  {
-    icon: "📊",
-    title: "Performance Bottlenecks",
-    desc: "App crumbling under load? I architect scalable solutions that grow with your user base.",
-    tag: "SCALE",
-    tagColor: "text-blue-400 bg-blue-400/10 border-blue-400/20",
   },
 ];
 
@@ -96,12 +82,12 @@ export default function Problems() {
             <span className="gradient-text-violet">challenges?</span>
           </h2>
           <p className="text-slate-400 text-lg max-w-2xl">
-            If any of these sound familiar, you're in the right place. I turn these problems into solved checkboxes.
+            Full-stack product work across SaaS and web — plus healthcare systems when that’s the domain.
           </p>
         </div>
 
         {/* Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
           {problems.map((p, i) => (
             <div
               key={i}

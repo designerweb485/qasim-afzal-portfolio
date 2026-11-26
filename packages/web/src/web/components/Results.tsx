@@ -1,23 +1,22 @@
 import { useEffect, useRef, useState } from "react";
+import GitHubActivity from "./GitHubActivity";
 
 const stats = [
-  { value: 5000, suffix: "+", label: "Users Supported", sub: "Across production systems", icon: "👥", color: "text-violet-400" },
-  { value: 40, suffix: "%", label: "Performance Improvement", sub: "Average across projects", icon: "⚡", color: "text-orange-400" },
-  { value: 1, suffix: "M+", label: "Records Managed", sub: "In live database systems", icon: "🗄️", color: "text-cyan-400" },
-  { value: 15, suffix: "+", label: "Projects Shipped", sub: "In production", icon: "🚀", color: "text-emerald-400" },
-  { value: 3, suffix: "+", label: "Years Experience", sub: "Full-stack engineering", icon: "📅", color: "text-pink-400" },
-  { value: 99.9, suffix: "%", label: "Uptime Target", sub: "AWS cloud deployments", icon: "☁️", color: "text-blue-400" },
+  { value: 4, suffix: "", label: "Featured Products", sub: "Medsynthea · Notecode · DocNow · Claim Checker", icon: "🚀", color: "text-violet-400" },
+  { value: 6, suffix: "", label: "Years on GitHub", sub: "Since June 2020", icon: "📅", color: "text-orange-400" },
+  { value: 3, suffix: "+", label: "Core Stacks", sub: "NestJS · React · Angular", icon: "⚙️", color: "text-pink-400" },
+  { value: 4, suffix: "+", label: "More Ships", sub: "Tradin · ACSAS · CurvyEgg · more", icon: "🔗", color: "text-blue-400" },
 ];
 
 const achievements = [
-  { icon: "🔐", label: "Secure JWT authentication systems" },
-  { icon: "☁️", label: "AWS cloud deployments & DevOps" },
-  { icon: "🔗", label: "API integrations and automation" },
-  { icon: "🤖", label: "OpenAI & ChatGPT API integrations" },
-  { icon: "💳", label: "Stripe payment systems" },
-  { icon: "📊", label: "Real-time dashboards & analytics" },
-  { icon: "🐳", label: "Docker containerization" },
-  { icon: "🏥", label: "HIPAA-compliant architectures" },
+  { icon: "🏥", label: "Healthcare RCM & FHIR R4 integrations" },
+  { icon: "🔐", label: "JWT auth & RBAC in production EHR" },
+  { icon: "🔗", label: "Epic, Stedi, Optum, X12 EDI flows" },
+  { icon: "🤖", label: "AI transcription → SOAP notes (Notecode)" },
+  { icon: "💳", label: "Stripe billing in healthcare SaaS" },
+  { icon: "📊", label: "Synthetic X12 837P claim validation" },
+  { icon: "🐳", label: "TypeScript / NestJS / Next.js delivery" },
+  { icon: "☁️", label: "Production apps at Medsynthea & DocNow" },
 ];
 
 function CountUp({ target, suffix, started }: { target: number; suffix: string; started: boolean }) {
@@ -90,12 +89,12 @@ export default function Results() {
             <span className="gradient-text-violet">speak louder</span>
           </h2>
           <p className="text-slate-400 text-lg max-w-2xl mx-auto">
-            Measurable outcomes from real production systems.
+            Production products, public activity, and a full-stack range — including healthcare.
           </p>
         </div>
 
         {/* Stats grid */}
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4 mb-16">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-16">
           {stats.map((s, i) => (
             <div
               key={i}
@@ -110,6 +109,8 @@ export default function Results() {
             </div>
           ))}
         </div>
+
+        <GitHubActivity />
 
         {/* Achievements bento */}
         <div className="gradient-border rounded-2xl p-6 sm:p-8 fade-in">

@@ -1,0 +1,8 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "vite",
+  "installCommand": "bun install",
+  "buildCommand": "cd packages/web && bunx vite build",
+  "outputDirectory": "packages/web/dist",
+  "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }]
+}

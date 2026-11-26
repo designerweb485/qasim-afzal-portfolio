@@ -7,21 +7,10 @@ const values = [
         <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
       </svg>
     ),
-    title: "Clear Communication",
-    desc: "No jargon, no ghost mode. You get regular updates, honest timelines, and a direct line throughout the project.",
+    title: "Clear communication",
+    desc: "Regular updates, honest timelines, and a direct line — no jargon theater.",
     accent: "violet",
-    code: "// async updates.send()",
-  },
-  {
-    icon: (
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
-        <line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
-      </svg>
-    ),
-    title: "Business-Focused Solutions",
-    desc: "I think like a co-founder, not just a coder. Every technical decision maps to a business outcome.",
-    accent: "emerald",
-    code: "// ROI.optimize(build)",
+    code: "// updates.onTime()",
   },
   {
     icon: (
@@ -29,32 +18,10 @@ const values = [
         <polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/>
       </svg>
     ),
-    title: "Clean, Scalable Code",
-    desc: "Code you won't be embarrassed by in 2 years. Documented, tested, and maintainable.",
+    title: "Production-minded code",
+    desc: "Full-stack delivery that holds up after launch — SaaS, client web, or healthcare systems.",
     accent: "cyan",
-    code: "// code.quality === 'A+'",
-  },
-  {
-    icon: (
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
-        <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>
-      </svg>
-    ),
-    title: "Reliable Delivery",
-    desc: "Deadlines are commitments. I plan accurately and communicate early if anything shifts.",
-    accent: "orange",
-    code: "// ship.onTime = true",
-  },
-  {
-    icon: (
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
-        <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
-      </svg>
-    ),
-    title: "Long-Term Partnership",
-    desc: "Not a hit-and-run freelancer. I'm interested in your growth and available for ongoing support.",
-    accent: "pink",
-    code: "// partnership.forever()",
+    code: "// ship.maintainable",
   },
   {
     icon: (
@@ -62,10 +29,10 @@ const values = [
         <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>
       </svg>
     ),
-    title: "Security-First Dev",
-    desc: "Authentication, data validation, OWASP compliance, and secure deployments are non-negotiable defaults.",
-    accent: "blue",
-    code: "// security.isDefault()",
+    title: "Security by default",
+    desc: "Auth, validation, and careful handling of sensitive data — especially when the domain is healthcare.",
+    accent: "emerald",
+    code: "// security.default",
   },
 ];
 
@@ -73,9 +40,6 @@ const accentMap: Record<string, { text: string; bg: string; border: string }> = 
   violet: { text: "text-violet-400", bg: "bg-violet-400/10", border: "border-violet-400/20" },
   emerald: { text: "text-emerald-400", bg: "bg-emerald-400/10", border: "border-emerald-400/20" },
   cyan: { text: "text-cyan-400", bg: "bg-cyan-400/10", border: "border-cyan-400/20" },
-  orange: { text: "text-orange-400", bg: "bg-orange-400/10", border: "border-orange-400/20" },
-  pink: { text: "text-pink-400", bg: "bg-pink-400/10", border: "border-pink-400/20" },
-  blue: { text: "text-blue-400", bg: "bg-blue-400/10", border: "border-blue-400/20" },
 };
 
 export default function WhyMe() {
@@ -112,11 +76,11 @@ export default function WhyMe() {
               Why Work With Me
             </div>
             <h2 className="font-display text-3xl sm:text-4xl md:text-5xl font-bold text-white mb-4">
-              Not just another{" "}
-              <span className="gradient-text-violet">developer</span>
+              How I{" "}
+              <span className="gradient-text-violet">work</span>
             </h2>
             <p className="text-slate-400 text-lg max-w-xl">
-              The difference between good code and great product engineering.
+              A short list — the rest shows up in the products above.
             </p>
           </div>
 

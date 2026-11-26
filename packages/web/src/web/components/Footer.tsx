@@ -23,9 +23,9 @@ export default function Footer() {
           {/* Links */}
           <div className="flex items-center gap-4">
             {[
-              { label: "LinkedIn", href: "https://linkedin.com/in/muhammad-qasim-afzal" },
-              { label: "GitHub", href: "https://github.com/muhammadqasimafzal" },
-              { label: "Email", href: "mailto:muhammadqasimafzal.mqa@gmail.com" },
+              { label: "LinkedIn", href: "https://www.linkedin.com/in/muhammad-qasim-afzal/" },
+              { label: "GitHub", href: "https://github.com/designerweb485" },
+              { label: "Email", href: "mailto:afzalqasim30@gmail.com" },
             ].map((l) => (
               <a
                 key={l.label}

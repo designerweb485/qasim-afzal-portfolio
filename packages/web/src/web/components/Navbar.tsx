@@ -12,10 +12,8 @@ export default function Navbar() {
 
   const links = [
     { label: "Services", href: "#services" },
-    { label: "Problems", href: "#problems" },
     { label: "Projects", href: "#projects" },
     { label: "Stack", href: "#stack" },
-    { label: "Process", href: "#process" },
     { label: "Contact", href: "#contact" },
   ];
 
@@ -54,7 +52,7 @@ export default function Navbar() {
         {/* CTA */}
         <div className="hidden md:flex items-center gap-3">
           <a
-            href="mailto:muhammadqasimafzal.mqa@gmail.com"
+            href="mailto:afzalqasim30@gmail.com"
             className="text-sm text-slate-400 hover:text-white transition-colors"
           >
             Email

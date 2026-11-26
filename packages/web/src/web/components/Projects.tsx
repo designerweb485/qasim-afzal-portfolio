@@ -2,64 +2,56 @@ import { useEffect, useRef, useState } from "react";
 
 const projects = [
   {
-    title: "Healthcare EHR Platform",
-    category: "Healthcare • SaaS",
-    status: "LIVE",
+    title: "Medsynthea",
+    category: "Healthcare RCM • Production",
+    status: "PRODUCTION",
     statusColor: "text-emerald-400 bg-emerald-400/10 border-emerald-400/20",
-    problem: "A healthcare provider needed a HIPAA-compliant EHR system to manage thousands of patient records across multiple clinics, replacing a fragmented paper + spreadsheet workflow.",
-    solution: "Built a multi-tenant EHR platform with role-based access, real-time patient data sync, appointment scheduling, and audit logging for compliance.",
-    tech: ["React", "Node.js", "MongoDB", "AWS", "JWT"],
-    results: ["5,000+ patient records managed", "60% reduction in admin time", "HIPAA-compliant architecture", "99.9% uptime"],
+    problem: "US healthcare revenue cycle needs reliable FHIR and payer integrations across Epic, Stedi, Optum, and X12 eligibility workflows.",
+    solution: "Building healthcare RCM systems with NestJS, FHIR R4, and integrations for claims, eligibility (X12 270/271), and clinical data exchange.",
+    tech: ["NestJS", "FHIR R4", "TypeScript", "Integrations", "X12"],
+    results: ["Production RCM platform", "Epic / Stedi / Optum integrations", "FHIR R4 data flows", "X12 270/271 eligibility"],
     accent: "emerald",
     number: "01",
+    url: "https://medsynthea.com/",
   },
   {
-    title: "Inventory Management System",
-    category: "Operations • Enterprise",
+    title: "Notecode",
+    category: "AI • Healthcare SaaS",
     status: "SHIPPED",
     statusColor: "text-violet-400 bg-violet-400/10 border-violet-400/20",
-    problem: "A growing retailer was losing revenue due to stock discrepancies and no real-time visibility across 12 warehouses.",
-    solution: "Developed a centralized inventory platform with real-time stock tracking, automated reorder alerts, barcode scanning integration, and reporting dashboards.",
-    tech: ["Laravel", "Vue.js", "MySQL", "Redis", "Docker"],
-    results: ["1M+ records managed", "Real-time across 12 locations", "30% stockout reduction", "Automated reorder system"],
+    problem: "Clinicians spend too much time turning conversations into structured notes and codes for billing and documentation.",
+    solution: "AI transcription to SOAP notes with medical coding and Stripe billing — shipped as a Medsynthea product.",
+    tech: ["AI", "SOAP Notes", "Stripe", "TypeScript"],
+    results: ["AI → SOAP notes pipeline", "Medical coding support", "Stripe subscriptions", "Live at notecode.medsynthea.com"],
     accent: "violet",
     number: "02",
+    url: "https://notecode.medsynthea.com/login",
   },
   {
-    title: "Task & Team Management Dashboard",
-    category: "Productivity • B2B",
-    status: "LIVE",
-    statusColor: "text-emerald-400 bg-emerald-400/10 border-emerald-400/20",
-    problem: "A distributed team of 50+ was losing track of deliverables, deadlines, and accountability across multiple projects.",
-    solution: "Built a Notion/Linear-inspired task management SaaS with workspaces, kanban boards, time tracking, and Slack integrations.",
-    tech: ["Next.js", "TypeScript", "Node.js", "PostgreSQL", "Slack API"],
-    results: ["50+ active team users", "Project visibility 10x", "Integrated with Slack & email", "Custom workflow automation"],
+    title: "DocNow",
+    category: "EHR • Post-acute",
+    status: "SHIPPED",
+    statusColor: "text-cyan-400 bg-cyan-400/10 border-cyan-400/20",
+    problem: "Post-acute care teams needed a modern EHR with secure access control and a maintainable full-stack architecture.",
+    solution: "Post-acute EHR built with Angular, Node, MongoDB, JWT auth, and role-based access control (2023–2026).",
+    tech: ["Angular", "Node.js", "MongoDB", "JWT", "RBAC"],
+    results: ["Production EHR", "MEAN stack delivery", "JWT + RBAC security", "Multi-year product ownership"],
     accent: "cyan",
     number: "03",
+    url: "https://docnow.ai/",
   },
   {
-    title: "AI Automation Solution",
-    category: "AI • Automation",
-    status: "IN DEV",
-    statusColor: "text-orange-400 bg-orange-400/10 border-orange-400/20",
-    problem: "A content agency was spending 40+ hours/week on manual content processing, SEO tagging, and publishing workflows.",
-    solution: "Built an AI-powered automation engine using OpenAI GPT-4 to auto-categorize, summarize, optimize for SEO, and publish content with human review checkpoints.",
-    tech: ["Node.js", "OpenAI API", "React", "AWS Lambda", "MongoDB"],
-    results: ["40+ hrs/week saved", "80% content processed by AI", "SEO scores improved 35%", "Human-in-the-loop design"],
-    accent: "pink",
-    number: "04",
-  },
-  {
-    title: "Custom SaaS Platform",
-    category: "SaaS • Multi-tenant",
+    title: "Claim Checker",
+    category: "EDI • Open Source MVP",
     status: "SHIPPED",
-    statusColor: "text-violet-400 bg-violet-400/10 border-violet-400/20",
-    problem: "A B2B startup needed a full SaaS platform from scratch — multi-tenant, subscription billing, onboarding, and a client-facing dashboard.",
-    solution: "Architected and delivered a complete SaaS product with Stripe subscription billing, tenant isolation, admin dashboard, email onboarding flows, and AWS deployment.",
-    tech: ["Next.js", "Laravel", "Stripe", "AWS", "MySQL"],
-    results: ["Full SaaS in 8 weeks", "Stripe billing live day 1", "Multi-tenant isolation", "AWS auto-scaling"],
-    accent: "blue",
-    number: "05",
+    statusColor: "text-orange-400 bg-orange-400/10 border-orange-400/20",
+    problem: "Validating synthetic X12 837P claims needs deterministic rules and an org-scoped API before real payer certification.",
+    solution: "Built a TypeScript MVP with Next.js, Prisma, and PostgreSQL for rule-based validation and findings export (not HIPAA/IG certified).",
+    tech: ["Next.js", "Prisma", "PostgreSQL", "TypeScript", "EDI"],
+    results: ["Synthetic 837P validation", "Org-scoped API", "Findings CSV export", "Open on GitHub"],
+    accent: "orange",
+    number: "04",
+    url: "https://github.com/designerweb485/claim-checker",
   },
 ];
 
@@ -108,7 +100,7 @@ export default function Projects() {
             <span className="gradient-text-cyan">real results</span>
           </h2>
           <p className="text-slate-400 text-lg max-w-2xl">
-            Case studies from production systems — not side projects.
+            Featured production work (including healthcare) — plus client ships like Tradin, ACSAS, and CurvyEgg below.
           </p>
         </div>
 
@@ -204,6 +196,19 @@ export default function Projects() {
                             <span key={t} className="tech-tag">{t}</span>
                           ))}
                         </div>
+                        {p.url && (
+                          <a
+                            href={p.url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-1.5 mt-4 text-sm text-cyan-400 hover:text-cyan-300 transition-colors"
+                          >
+                            View project
+                            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                              <path d="M7 17L17 7M7 7h10v10"/>
+                            </svg>
+                          </a>
+                        )}
                       </div>
                     </div>
                   </div>

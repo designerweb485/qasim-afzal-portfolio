@@ -7,7 +7,6 @@ import Results from "../components/Results";
 import TechStack from "../components/TechStack";
 import WhyMe from "../components/WhyMe";
 import Testimonials from "../components/Testimonials";
-import Process from "../components/Process";
 import Contact from "../components/Contact";
 import Footer from "../components/Footer";
 
@@ -24,7 +23,6 @@ export default function Index() {
         <TechStack />
         <WhyMe />
         <Testimonials />
-        <Process />
         <Contact />
       </main>
       <Footer />

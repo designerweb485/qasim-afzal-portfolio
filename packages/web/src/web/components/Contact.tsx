@@ -1,8 +1,11 @@
 import { useEffect, useRef, useState } from "react";
 
+const FORMSPREE_ENDPOINT =
+  import.meta.env.VITE_FORMSPREE_ENDPOINT || "https://formspree.io/f/xeagnvwk";
+
 export default function Contact() {
   const sectionRef = useRef<HTMLDivElement>(null);
-  const [form, setForm] = useState({ name: "", email: "", budget: "", message: "" });
+  const [form, setForm] = useState({ name: "", email: "", message: "" });
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
 
   useEffect(() => {
@@ -25,15 +28,32 @@ export default function Contact() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setStatus("sending");
-    // Simulate form submission
-    await new Promise((r) => setTimeout(r, 1500));
-    setStatus("sent");
+    try {
+      const res = await fetch(FORMSPREE_ENDPOINT, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify({
+          name: form.name,
+          email: form.email,
+          message: form.message,
+          _subject: `Portfolio message from ${form.name}`,
+        }),
+      });
+      if (!res.ok) throw new Error("Formspree error");
+      setStatus("sent");
+      setForm({ name: "", email: "", message: "" });
+    } catch {
+      setStatus("error");
+    }
   };
 
   const links = [
     {
       label: "LinkedIn",
-      href: "https://linkedin.com/in/muhammad-qasim-afzal",
+      href: "https://www.linkedin.com/in/muhammad-qasim-afzal/",
       icon: (
         <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
           <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/>
@@ -43,7 +63,7 @@ export default function Contact() {
     },
     {
       label: "GitHub",
-      href: "https://github.com/muhammadqasimafzal",
+      href: "https://github.com/designerweb485",
       icon: (
         <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
           <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/>
@@ -53,7 +73,7 @@ export default function Contact() {
     },
     {
       label: "Email",
-      href: "mailto:muhammadqasimafzal.mqa@gmail.com",
+      href: "mailto:afzalqasim30@gmail.com",
       icon: (
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
           <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/>
@@ -62,8 +82,6 @@ export default function Contact() {
       color: "hover:bg-violet-500/10 hover:border-violet-500/30 hover:text-violet-400",
     },
   ];
-
-  const budgets = ["< $5k", "$5k–$15k", "$15k–$30k", "$30k+", "Ongoing / Retainer"];
 
   return (
     <section id="contact" ref={sectionRef} className="relative py-24 overflow-hidden">
@@ -84,12 +102,12 @@ export default function Contact() {
             <span className="gradient-text-violet">Exceptional</span>
           </h2>
           <p className="text-slate-400 text-xl max-w-2xl mx-auto mb-8">
-            Have a project in mind? I'm currently accepting new clients for Q3 2024.
+            Open to senior full-stack roles and freelance builds — SaaS, web, APIs, and healthcare systems.
           </p>
 
           {/* Booking CTA */}
           <a
-            href="https://calendly.com/muhammadqasimafzal"
+            href="https://calendly.com/afzalqasim30/30min"
             target="_blank"
             rel="noopener noreferrer"
             className="shine-btn inline-flex items-center gap-3 px-8 py-4 bg-gradient-to-r from-violet-600 to-cyan-600 text-white font-bold rounded-xl text-lg transition-all duration-200 hover:shadow-2xl hover:shadow-violet-500/25 hover:-translate-y-0.5"
@@ -112,7 +130,11 @@ export default function Contact() {
 
               {status === "sent" ? (
                 <div className="text-center py-12">
-                  <div className="text-5xl mb-4">🎉</div>
+                  <div className="mx-auto mb-4 w-12 h-12 rounded-full bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
+                      <path d="M20 6L9 17l-5-5" />
+                    </svg>
+                  </div>
                   <h3 className="font-display font-bold text-white text-xl mb-2">Message received!</h3>
                   <p className="text-slate-400 text-sm">I'll get back to you within 24 hours.</p>
                 </div>
@@ -123,6 +145,7 @@ export default function Contact() {
                       <label className="text-xs text-slate-500 font-mono mb-1.5 block uppercase tracking-wider">Name</label>
                       <input
                         type="text"
+                        name="name"
                         required
                         placeholder="Your name"
                         value={form.name}
@@ -134,6 +157,7 @@ export default function Contact() {
                       <label className="text-xs text-slate-500 font-mono mb-1.5 block uppercase tracking-wider">Email</label>
                       <input
                         type="email"
+                        name="email"
                         required
                         placeholder="you@company.com"
                         value={form.email}
@@ -144,31 +168,27 @@ export default function Contact() {
                   </div>
 
                   <div>
-                    <label className="text-xs text-slate-500 font-mono mb-1.5 block uppercase tracking-wider">Budget Range</label>
-                    <select
-                      value={form.budget}
-                      onChange={(e) => setForm({ ...form, budget: e.target.value })}
-                      className="w-full px-4 py-3 bg-white/3 border border-white/8 rounded-xl text-slate-300 text-sm focus:outline-none focus:border-violet-500/50 transition-all appearance-none cursor-pointer"
-                      style={{ colorScheme: "dark" }}
-                    >
-                      <option value="" className="bg-[#0f0f1a]">Select budget range</option>
-                      {budgets.map((b) => (
-                        <option key={b} value={b} className="bg-[#0f0f1a]">{b}</option>
-                      ))}
-                    </select>
-                  </div>
-
-                  <div>
-                    <label className="text-xs text-slate-500 font-mono mb-1.5 block uppercase tracking-wider">Project Details</label>
+                    <label className="text-xs text-slate-500 font-mono mb-1.5 block uppercase tracking-wider">Message</label>
                     <textarea
+                      name="message"
                       required
                       rows={5}
-                      placeholder="Tell me about your project, goals, and timeline..."
+                      placeholder="Role, freelance project, timeline — whatever you want to discuss..."
                       value={form.message}
                       onChange={(e) => setForm({ ...form, message: e.target.value })}
                       className="w-full px-4 py-3 bg-white/3 border border-white/8 rounded-xl text-white placeholder-slate-600 text-sm focus:outline-none focus:border-violet-500/50 focus:bg-white/5 transition-all resize-none"
                     />
                   </div>
+
+                  {status === "error" && (
+                    <p className="text-sm text-red-400">
+                      Couldn’t send right now. Email me at{" "}
+                      <a href="mailto:afzalqasim30@gmail.com" className="underline hover:text-red-300">
+                        afzalqasim30@gmail.com
+                      </a>
+                      .
+                    </p>
+                  )}
 
                   <button
                     type="submit"
@@ -234,7 +254,7 @@ export default function Contact() {
               <div className="font-mono text-xs text-slate-500 mb-4 uppercase tracking-wider">// Quick facts</div>
               <div className="space-y-2">
                 {[
-                  ["📍", "Based in Pakistan", "Remote-first"],
+                  ["📍", "Based in Lahore", "Remote-first"],
                   ["⏰", "Response time", "< 24 hours"],
                   ["🕐", "Timezone", "PKT (UTC+5)"],
                   ["💬", "Languages", "English, Urdu"],
