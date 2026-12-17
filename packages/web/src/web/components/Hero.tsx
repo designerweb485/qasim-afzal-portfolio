@@ -1,5 +1,12 @@
 import { useEffect, useRef } from "react";
 
+const quickFacts = [
+  { label: "Location", value: "Based in Lahore, Remote-first" },
+  { label: "Response time", value: "Under 24 hours" },
+  { label: "Timezone", value: "PKT, UTC+5" },
+  { label: "Languages", value: "English, Urdu" },
+];
+
 export default function Hero() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
@@ -62,10 +69,11 @@ export default function Hero() {
   }, []);
 
   return (
-    <section className="relative min-h-screen flex items-center overflow-hidden grid-pattern">
+    <section id="top" className="relative min-h-screen flex items-center overflow-hidden grid-pattern">
       {/* Canvas particles */}
       <canvas
         ref={canvasRef}
+        aria-hidden="true"
         className="absolute inset-0 w-full h-full pointer-events-none"
         style={{ opacity: 0.6 }}
       />
@@ -75,54 +83,51 @@ export default function Hero() {
       <div className="orb w-[400px] h-[400px] bg-cyan-500/8 bottom-[0px] right-[-100px]" />
       <div className="orb w-[300px] h-[300px] bg-violet-500/8 top-[40%] left-[30%]" />
 
-      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 pt-32 pb-20">
-        <div className="grid grid-cols-1 xl:grid-cols-[minmax(0,1fr)_16rem] gap-10 xl:gap-16 items-start">
+      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 pt-28 sm:pt-32 pb-20 w-full">
+        <div className="grid grid-cols-1 xl:grid-cols-[minmax(0,1fr)_20rem] gap-10 xl:gap-12 items-start">
           <div className="min-w-0">
-            {/* Status badge */}
-            <div className="flex flex-wrap items-center gap-3 mb-8">
+            {/* Status badges */}
+            <div className="flex flex-wrap items-center gap-3 mb-7">
               <div className="badge-pill bg-emerald-500/10 border border-emerald-500/20 text-emerald-400">
                 <span className="dot-pulse bg-emerald-400" />
                 Open to senior roles & freelance
               </div>
               <div className="badge-pill bg-violet-500/10 border border-violet-500/20 text-violet-400">
-                <span className="font-mono">Lahore, Pakistan • Remote</span>
+                <span className="font-mono">Lahore, Pakistan, Remote</span>
               </div>
             </div>
 
-            {/* Hi welcome label */}
-            <div className="flex items-center gap-2 mb-4">
-              <span className="text-slate-500 text-sm font-mono tracking-wider uppercase">
-                Senior Software Engineer @ Medsynthea
-              </span>
-            </div>
-
             {/* Name */}
-            <h2 className="font-display text-2xl sm:text-3xl font-bold text-slate-300 mb-2">
+            <p className="font-display text-xl sm:text-2xl font-bold text-slate-200 mb-3">
               Muhammad Qasim Afzal
-            </h2>
+            </p>
 
             {/* Main headline */}
-            <h1 className="font-display text-4xl sm:text-5xl md:text-6xl font-bold leading-[1.1] mb-6">
-              <span className="gradient-text-violet">Senior Full-Stack</span>
+            <h1 className="font-display text-3xl sm:text-5xl md:text-[3.5rem] font-bold leading-[1.12] mb-6">
+              <span className="gradient-text-violet">Senior Full-Stack Developer</span>
               <br />
-              <span className="text-white">Engineer</span>
-              <br />
-              <span className="gradient-text-cyan">SaaS · Web · APIs</span>
-              <span className="text-white"> & </span>
-              <span className="text-slate-300">integrations</span>
+              <span className="text-white">for </span>
+              <span className="gradient-text-cyan">SaaS, ERP</span>
+              <span className="text-white"> and </span>
+              <span className="text-slate-200">AI Integrations</span>
             </h1>
 
             {/* Subheadline */}
-            <p className="text-lg sm:text-xl text-slate-400 max-w-2xl mb-10 leading-relaxed">
-              I build production products end to end — UI, API, and data.{" "}
-              <span className="text-slate-200">
-                Currently focused on healthcare systems
-              </span>{" "}
-              (FHIR, EHR, RCM) at Medsynthea, with a background in SaaS and client web apps.
+            <p className="text-base sm:text-lg text-slate-300 max-w-2xl mb-4 leading-relaxed">
+              I help startups, agencies and growing businesses turn manual work into clean systems. Invoices, PDFs and WhatsApp orders become dashboard data with human approval.
             </p>
 
+            {/* Core line */}
+            <div className="inline-flex flex-wrap items-center gap-2 px-4 py-2 rounded-xl bg-white/4 border border-cyan-500/25 text-sm sm:text-base font-mono text-cyan-300 mb-8">
+              <span>AI prepares.</span>
+              <span className="text-slate-500">•</span>
+              <span>Human confirms.</span>
+              <span className="text-slate-500">•</span>
+              <span>System records.</span>
+            </div>
+
             {/* CTA buttons */}
-            <div className="flex flex-wrap items-center gap-4">
+            <div className="flex flex-wrap items-center gap-4 mb-6">
               <a
                 href="#contact"
                 className="shine-btn btn-glow group flex items-center gap-2 px-7 py-3.5 bg-violet-600 hover:bg-violet-500 text-white font-semibold rounded-xl transition-all duration-200 shadow-lg shadow-violet-500/20"
@@ -136,45 +141,70 @@ export default function Hero() {
                 href="#projects"
                 className="group flex items-center gap-2 px-7 py-3.5 bg-white/5 hover:bg-white/8 border border-white/10 hover:border-violet-500/40 text-slate-200 font-semibold rounded-xl transition-all duration-200"
               >
-                View Projects
+                View Case Studies
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="group-hover:translate-x-1 transition-transform">
                   <path d="M5 12h14M12 5l7 7-7 7"/>
                 </svg>
               </a>
             </div>
+
+            {/* Trust line */}
+            <p className="text-sm text-slate-400 font-mono mb-8 xl:mb-0">
+              Since 2020, production SaaS, ERP dashboards and API integrations. Response within 24 hours.
+            </p>
+
+            {/* Mobile/tablet quick facts */}
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 xl:hidden">
+              {quickFacts.map((fact) => (
+                <div key={fact.label} className="rounded-xl bg-[#0f0f1a] border border-white/6 p-3">
+                  <div className="font-mono text-[10px] text-slate-500 uppercase tracking-wider mb-1">
+                    {fact.label}
+                  </div>
+                  <div className="text-xs sm:text-sm text-slate-200 font-medium">{fact.value}</div>
+                </div>
+              ))}
+            </div>
           </div>
 
-          {/* Side cards — in-flow grid, no absolute overlay */}
+          {/* Side cards — desktop */}
           <aside className="hidden xl:flex flex-col gap-4 w-full">
-            <div className="gradient-border rounded-xl p-4 bg-[#0f0f1a]">
-              <div className="font-mono text-xs text-slate-500 mb-1 uppercase tracking-wider">// Tech Stack</div>
-              <div className="space-y-1">
-                {["TypeScript / NestJS", "React / Next.js / Angular", "SaaS & APIs", "Healthcare / FHIR"].map((t) => (
-                  <div key={t} className="flex items-center gap-2 text-sm text-slate-300">
-                    <span className="w-1.5 h-1.5 rounded-full bg-violet-400" />
-                    {t}
+            <div className="gradient-border rounded-xl p-5 bg-[#0f0f1a]">
+              <div className="font-mono text-xs text-cyan-400 mb-3 uppercase tracking-wider">
+                // Core Workflow
+              </div>
+              <div className="space-y-2.5 text-sm">
+                {[
+                  { step: "01", text: "AI prepares", color: "text-violet-300" },
+                  { step: "02", text: "Human confirms", color: "text-cyan-300" },
+                  { step: "03", text: "System records", color: "text-emerald-300" },
+                ].map((item) => (
+                  <div key={item.step} className="flex items-center gap-3 p-2 rounded-lg bg-white/3 border border-white/5">
+                    <span className="font-mono text-xs text-slate-500">{item.step}</span>
+                    <span className={`font-medium ${item.color}`}>{item.text}</span>
                   </div>
                 ))}
               </div>
             </div>
 
-            <div className="rounded-xl p-4 bg-white/3 border border-white/7">
-              <div className="font-mono text-xs text-cyan-500 mb-2 uppercase tracking-wider">● Now</div>
-              <div className="text-lg font-display font-bold text-white">Medsynthea</div>
-              <div className="text-xs text-slate-500 mt-0.5">Healthcare RCM & FHIR</div>
-            </div>
-
-            <div className="rounded-xl p-4 bg-white/3 border border-white/7">
-              <div className="font-mono text-xs text-emerald-500 mb-2 uppercase tracking-wider">● Shipped</div>
-              <div className="text-2xl font-display font-bold text-white">4</div>
-              <div className="text-xs text-slate-500 mt-0.5">Featured products</div>
+            <div className="rounded-xl p-5 bg-[#0f0f1a] border border-white/7">
+              <div className="font-mono text-xs text-slate-500 mb-3 uppercase tracking-wider">
+                // Quick Facts
+              </div>
+              <div className="space-y-2.5">
+                {quickFacts.map((fact) => (
+                  <div key={fact.label} className="flex items-center justify-between gap-2 text-xs">
+                    <span className="text-slate-500">{fact.label}</span>
+                    <span className="text-slate-200 font-medium text-right">{fact.value}</span>
+                  </div>
+                ))}
+              </div>
             </div>
           </aside>
         </div>
       </div>
 
       {/* Bottom fade */}
-      <div className="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-[#080810] to-transparent" />
+      <div className="absolute bottom-0 left-0 right-0 h-28 bg-gradient-to-t from-[#080810] to-transparent pointer-events-none" />
     </section>
   );
 }

@@ -7,15 +7,7 @@ const stackCategories = [
     bg: "bg-cyan-400/10",
     border: "border-cyan-400/20",
     dot: "bg-cyan-400",
-    barColor: "#22d3ee",
-    items: [
-      { name: "React", level: 95 },
-      { name: "Next.js", level: 90 },
-      { name: "Angular", level: 80 },
-      { name: "TypeScript", level: 92 },
-      { name: "Vue.js", level: 82 },
-      { name: "Tailwind CSS", level: 95 },
-    ],
+    items: ["React", "Next.js", "Angular", "TypeScript", "Tailwind CSS"],
   },
   {
     label: "Backend",
@@ -23,15 +15,7 @@ const stackCategories = [
     bg: "bg-violet-400/10",
     border: "border-violet-400/20",
     dot: "bg-violet-400",
-    barColor: "#a78bfa",
-    items: [
-      { name: "Node.js", level: 93 },
-      { name: "NestJS", level: 92 },
-      { name: "Express.js", level: 88 },
-      { name: "Laravel", level: 85 },
-      { name: "REST APIs", level: 95 },
-      { name: "GraphQL", level: 78 },
-    ],
+    items: ["Node.js", "NestJS", "Laravel", "REST APIs", "GraphQL"],
   },
   {
     label: "Database",
@@ -39,57 +23,27 @@ const stackCategories = [
     bg: "bg-emerald-400/10",
     border: "border-emerald-400/20",
     dot: "bg-emerald-400",
-    barColor: "#34d399",
-    items: [
-      { name: "MongoDB", level: 88 },
-      { name: "MySQL", level: 92 },
-      { name: "PostgreSQL", level: 82 },
-      { name: "Redis", level: 78 },
-      { name: "Drizzle ORM", level: 80 },
-      { name: "Prisma", level: 80 },
-    ],
+    items: ["PostgreSQL", "MongoDB", "MySQL", "Redis", "Prisma", "Drizzle ORM"],
   },
   {
-    label: "Cloud & DevOps",
+    label: "Cloud and DevOps",
     color: "text-orange-400",
     bg: "bg-orange-400/10",
     border: "border-orange-400/20",
     dot: "bg-orange-400",
-    barColor: "#fb923c",
-    items: [
-      { name: "AWS", level: 85 },
-      { name: "Docker", level: 85 },
-      { name: "CI/CD", level: 82 },
-      { name: "Nginx", level: 78 },
-      { name: "Linux", level: 80 },
-      { name: "Vercel", level: 90 },
-    ],
+    items: ["AWS", "Docker", "CI/CD", "Nginx", "Linux", "Vercel"],
   },
   {
-    label: "AI & Integrations",
+    label: "AI and Integrations",
     color: "text-pink-400",
     bg: "bg-pink-400/10",
     border: "border-pink-400/20",
     dot: "bg-pink-400",
-    barColor: "#f472b6",
-    items: [
-      { name: "FHIR R4", level: 90 },
-      { name: "OpenAI API", level: 88 },
-      { name: "Stripe", level: 85 },
-      { name: "X12 / EDI", level: 86 },
-      { name: "Webhooks", level: 90 },
-      { name: "OAuth", level: 88 },
-    ],
+    items: ["OpenAI API", "FHIR R4", "Stripe", "Webhooks", "OAuth", "X12 EDI"],
   },
 ];
 
-// Marquee of all tech names
-const allTech = [
-  "React", "Next.js", "Angular", "TypeScript", "NestJS", "Node.js",
-  "FHIR R4", "Express.js", "MongoDB", "PostgreSQL", "Prisma", "Redis",
-  "AWS", "Docker", "OpenAI", "X12 EDI", "Stripe", "Tailwind CSS",
-  "GraphQL", "REST APIs", "CI/CD", "Linux", "Vercel", "JWT", "Nginx",
-];
+const allTech = stackCategories.flatMap((c) => c.items);
 
 export default function TechStack() {
   const sectionRef = useRef<HTMLDivElement>(null);
@@ -101,13 +55,6 @@ export default function TechStack() {
           if (e.isIntersecting) {
             e.target.querySelectorAll(".fade-in").forEach((el, i) => {
               setTimeout(() => el.classList.add("visible"), i * 100);
-            });
-            // Animate progress bars
-            e.target.querySelectorAll<HTMLElement>(".progress-bar").forEach((el) => {
-              const target = el.dataset.width;
-              setTimeout(() => {
-                el.style.width = target + "%";
-              }, 400);
             });
           }
         });
@@ -123,44 +70,35 @@ export default function TechStack() {
       <div className="orb w-[400px] h-[400px] bg-cyan-500/5 bottom-0 left-0" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6">
-        {/* Header */}
         <div className="mb-14 fade-in">
           <div className="badge-pill bg-blue-500/10 border border-blue-500/20 text-blue-400 mb-4 inline-flex">
             <span className="dot-pulse bg-blue-400" />
-            Technology Stack
+            Tech Stack
           </div>
           <h2 className="font-display text-3xl sm:text-4xl md:text-5xl font-bold text-white mb-4">
-            Tools I master,{" "}
-            <span className="gradient-text-cyan">not just know</span>
+            Production stack for{" "}
+            <span className="gradient-text-cyan">SaaS, ERP & AI</span>
           </h2>
           <p className="text-slate-400 text-lg max-w-2xl">
-            Production-proven across multiple domains and complexity levels.
+            Proven tools across frontend, backend, databases, cloud deployment and integrations.
           </p>
         </div>
 
-        {/* Stack grid */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-4 mb-16">
-          {stackCategories.map((cat, i) => (
-            <div key={i} className="fade-in card-glow rounded-xl bg-[#0f0f1a] border border-white/6 p-5">
+          {stackCategories.map((cat) => (
+            <div key={cat.label} className="fade-in card-glow rounded-xl bg-[#0f0f1a] border border-white/6 p-5">
               <div className={`badge-pill border text-[10px] ${cat.bg} ${cat.border} ${cat.color} mb-4 inline-flex`}>
                 <span className={`dot-pulse ${cat.dot}`} />
                 {cat.label}
               </div>
-              <div className="space-y-3">
-                {cat.items.map((item, j) => (
-                  <div key={j}>
-                    <div className="flex items-center justify-between mb-1">
-                      <span className="text-sm text-slate-300 font-medium">{item.name}</span>
-                      <span className={`text-xs font-mono ${cat.color}`}>{item.level}%</span>
-                    </div>
-                    <div className="h-1 bg-white/5 rounded-full overflow-hidden">
-                      <div
-                        className="progress-bar h-full rounded-full transition-all duration-1000 ease-out"
-                        style={{ width: "0%", backgroundColor: cat.barColor }}
-                        data-width={item.level}
-                      />
-                    </div>
-                  </div>
+              <div className="flex flex-wrap gap-2">
+                {cat.items.map((item) => (
+                  <span
+                    key={item}
+                    className="px-3 py-1.5 rounded-lg bg-white/4 border border-white/8 text-sm text-slate-200 font-medium"
+                  >
+                    {item}
+                  </span>
                 ))}
               </div>
             </div>

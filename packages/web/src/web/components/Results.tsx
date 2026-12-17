@@ -1,63 +1,52 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import GitHubActivity from "./GitHubActivity";
 
 const stats = [
-  { value: 4, suffix: "", label: "Featured Products", sub: "Medsynthea · Notecode · DocNow · Claim Checker", icon: "🚀", color: "text-violet-400" },
-  { value: 6, suffix: "", label: "Years on GitHub", sub: "Since June 2020", icon: "📅", color: "text-orange-400" },
-  { value: 3, suffix: "+", label: "Core Stacks", sub: "NestJS · React · Angular", icon: "⚙️", color: "text-pink-400" },
-  { value: 4, suffix: "+", label: "More Ships", sub: "Tradin · ACSAS · CurvyEgg · more", icon: "🔗", color: "text-blue-400" },
+  {
+    value: "Since 2020",
+    label: "Building production software",
+    sub: "SaaS, ERP dashboards & APIs",
+    color: "text-orange-400",
+  },
+  {
+    value: "4",
+    label: "Featured products",
+    sub: "Medsynthea · NoteCode · DocNow · Claim Checker",
+    color: "text-violet-400",
+  },
+  {
+    value: "3",
+    label: "Core stacks",
+    sub: "React · NestJS · Angular",
+    color: "text-cyan-400",
+  },
+  {
+    value: "3+",
+    label: "More client ships",
+    sub: "Tradin · ACSAS · CurvyEgg",
+    color: "text-emerald-400",
+  },
 ];
 
-const achievements = [
-  { icon: "🏥", label: "Healthcare RCM & FHIR R4 integrations" },
-  { icon: "🔐", label: "JWT auth & RBAC in production EHR" },
-  { icon: "🔗", label: "Epic, Stedi, Optum, X12 EDI flows" },
-  { icon: "🤖", label: "AI transcription → SOAP notes (Notecode)" },
-  { icon: "💳", label: "Stripe billing in healthcare SaaS" },
-  { icon: "📊", label: "Synthetic X12 837P claim validation" },
-  { icon: "🐳", label: "TypeScript / NestJS / Next.js delivery" },
-  { icon: "☁️", label: "Production apps at Medsynthea & DocNow" },
+const capabilities = [
+  "Custom ERP modules, ledgers & audit logs",
+  "AI extraction with human approval workflows",
+  "Multi-tenant SaaS dashboards & admin panels",
+  "REST, GraphQL, webhooks & Stripe integrations",
+  "JWT auth & role-based access control (RBAC)",
+  "FHIR R4, EHR & X12 837P / 270-271 workflows",
+  "Next.js, TypeScript, NestJS & PostgreSQL",
+  "Production delivery across Medsynthea & DocNow",
 ];
-
-function CountUp({ target, suffix, started }: { target: number; suffix: string; started: boolean }) {
-  const [count, setCount] = useState(0);
-
-  useEffect(() => {
-    if (!started) return;
-    const duration = 1800;
-    const steps = 60;
-    const increment = target / steps;
-    let current = 0;
-    const timer = setInterval(() => {
-      current += increment;
-      if (current >= target) {
-        setCount(target);
-        clearInterval(timer);
-      } else {
-        setCount(Math.floor(current));
-      }
-    }, duration / steps);
-    return () => clearInterval(timer);
-  }, [target, started]);
-
-  return (
-    <span>
-      {target === 1 ? count.toFixed(0) : count.toLocaleString()}
-      {suffix}
-    </span>
-  );
-}
 
 export default function Results() {
   const sectionRef = useRef<HTMLDivElement>(null);
-  const [started, setStarted] = useState(false);
 
   useEffect(() => {
     const obs = new IntersectionObserver(
       (entries) => {
         entries.forEach((e) => {
           if (e.isIntersecting) {
-            setStarted(true);
             e.target.querySelectorAll(".fade-in").forEach((el, i) => {
               setTimeout(() => el.classList.add("visible"), i * 80);
             });
@@ -72,59 +61,54 @@ export default function Results() {
 
   return (
     <section id="results" ref={sectionRef} className="relative py-24 overflow-hidden">
-      {/* Gradient divider */}
       <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-violet-500/30 to-transparent" />
-
       <div className="orb w-[500px] h-[500px] bg-violet-600/6 top-0 left-1/2 -translate-x-1/2" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6">
-        {/* Header */}
         <div className="mb-14 text-center fade-in">
           <div className="badge-pill bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 mb-4 inline-flex">
             <span className="dot-pulse bg-emerald-400" />
-            Results & Expertise
+            Proof Numbers
           </div>
           <h2 className="font-display text-3xl sm:text-4xl md:text-5xl font-bold text-white mb-4">
-            Numbers that{" "}
-            <span className="gradient-text-violet">speak louder</span>
+            Shipped in{" "}
+            <span className="gradient-text-violet">production</span>
           </h2>
           <p className="text-slate-400 text-lg max-w-2xl mx-auto">
-            Production products, public activity, and a full-stack range — including healthcare.
+            Real products, public GitHub activity and core stacks — no inflated metrics.
           </p>
         </div>
 
-        {/* Stats grid */}
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-16">
-          {stats.map((s, i) => (
+        {/* Static proof numbers (no animated zero bug) */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-16">
+          {stats.map((s) => (
             <div
-              key={i}
-              className="fade-in card-glow group rounded-xl bg-[#0f0f1a] border border-white/6 p-5 text-center"
+              key={s.label}
+              className="fade-in card-glow rounded-xl bg-[#0f0f1a] border border-white/6 p-6 text-center"
             >
-              <div className="text-2xl mb-2">{s.icon}</div>
-              <div className={`font-display font-bold text-2xl sm:text-3xl ${s.color} mb-1`}>
-                <CountUp target={s.value} suffix={s.suffix} started={started} />
+              <div className={`font-display font-bold text-2xl sm:text-3xl ${s.color} mb-1.5`}>
+                {s.value}
               </div>
-              <div className="font-medium text-white text-xs sm:text-sm mb-0.5">{s.label}</div>
-              <div className="text-slate-600 text-xs">{s.sub}</div>
+              <div className="font-medium text-white text-sm mb-1">{s.label}</div>
+              <div className="text-slate-400 text-xs">{s.sub}</div>
             </div>
           ))}
         </div>
 
         <GitHubActivity />
 
-        {/* Achievements bento */}
         <div className="gradient-border rounded-2xl p-6 sm:p-8 fade-in">
           <div className="font-mono text-xs text-slate-500 mb-5 uppercase tracking-wider">
             // Technical capabilities delivered
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3">
-            {achievements.map((a, i) => (
+            {capabilities.map((label) => (
               <div
-                key={i}
-                className="flex items-center gap-3 p-3 rounded-xl bg-white/3 border border-white/5 hover:bg-white/5 hover:border-violet-500/20 transition-all cursor-default"
+                key={label}
+                className="flex items-start gap-2.5 p-3 rounded-xl bg-white/3 border border-white/5 hover:bg-white/5 hover:border-violet-500/20 transition-all cursor-default"
               >
-                <span className="text-lg">{a.icon}</span>
-                <span className="text-sm text-slate-300">{a.label}</span>
+                <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 mt-1.5 flex-shrink-0" />
+                <span className="text-sm text-slate-300">{label}</span>
               </div>
             ))}
           </div>

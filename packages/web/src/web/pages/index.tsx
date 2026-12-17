@@ -1,12 +1,14 @@
 import Navbar from "../components/Navbar";
 import Hero from "../components/Hero";
+import WhoIHelp from "../components/WhoIHelp";
 import Problems from "../components/Problems";
-import Services from "../components/Services";
 import Projects from "../components/Projects";
+import Services from "../components/Services";
+import Process from "../components/Process";
 import Results from "../components/Results";
+import Testimonials from "../components/Testimonials";
 import TechStack from "../components/TechStack";
 import WhyMe from "../components/WhyMe";
-import Testimonials from "../components/Testimonials";
 import Contact from "../components/Contact";
 import Footer from "../components/Footer";
 
@@ -16,13 +18,15 @@ export default function Index() {
       <Navbar />
       <main>
         <Hero />
+        <WhoIHelp />
         <Problems />
-        <Services />
         <Projects />
+        <Services />
+        <Process />
         <Results />
+        <Testimonials />
         <TechStack />
         <WhyMe />
-        <Testimonials />
         <Contact />
       </main>
       <Footer />

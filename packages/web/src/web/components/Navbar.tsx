@@ -11,8 +11,10 @@ export default function Navbar() {
   }, []);
 
   const links = [
+    { label: "Case Studies", href: "#projects" },
     { label: "Services", href: "#services" },
-    { label: "Projects", href: "#projects" },
+    { label: "Process", href: "#process" },
+    { label: "Reviews", href: "#testimonials" },
     { label: "Stack", href: "#stack" },
     { label: "Contact", href: "#contact" },
   ];
@@ -27,7 +29,7 @@ export default function Navbar() {
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 flex items-center justify-between">
         {/* Logo */}
-        <a href="#" className="flex items-center gap-2 group">
+        <a href="#top" className="flex items-center gap-2 group">
           <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-violet-600 to-cyan-500 flex items-center justify-center text-white font-display font-bold text-sm">
             Q
           </div>
@@ -67,6 +69,9 @@ export default function Navbar() {
 
         {/* Mobile hamburger */}
         <button
+          type="button"
+          aria-label="Toggle navigation menu"
+          aria-expanded={menuOpen}
           className="md:hidden p-2 text-slate-400 hover:text-white"
           onClick={() => setMenuOpen(!menuOpen)}
         >
