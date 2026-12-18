@@ -60,7 +60,9 @@ export default function Navbar() {
             Email
           </a>
           <a
-            href="#contact"
+            href="https://calendly.com/afzalqasim30/30min"
+            target="_blank"
+            rel="noopener noreferrer"
             className="shine-btn px-4 py-2 bg-violet-600 hover:bg-violet-500 text-white text-sm font-medium rounded-lg transition-all duration-200 hover:shadow-lg hover:shadow-violet-500/25"
           >
             Book a Call
@@ -97,7 +99,9 @@ export default function Navbar() {
             </a>
           ))}
           <a
-            href="#contact"
+            href="https://calendly.com/afzalqasim30/30min"
+            target="_blank"
+            rel="noopener noreferrer"
             onClick={() => setMenuOpen(false)}
             className="mt-2 px-4 py-3 bg-violet-600 text-white text-sm font-medium rounded-lg text-center"
           >

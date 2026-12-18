@@ -37,7 +37,8 @@ const caseStudies: CaseStudy[] = [
     image: "/images/erp-dashboard.jpg",
     imageAlt: "ERP Dashboard screenshot showing sales, stock, ledgers, and revenue trends",
     ctaLabel: "Need similar ERP? Book a Discovery Call",
-    ctaHref: "#contact",
+    ctaHref: "https://calendly.com/afzalqasim30/30min",
+    external: true,
   },
   {
     number: "02",
@@ -57,7 +58,8 @@ const caseStudies: CaseStudy[] = [
     liveDemoUrl: "https://ai-whatsapp-order-extraction.vercel.app/",
     githubUrl: "https://github.com/designerweb485/ai-whatsapp-order-extraction",
     ctaLabel: "Want AI in your workflow? Book a Discovery Call",
-    ctaHref: "#contact",
+    ctaHref: "https://calendly.com/afzalqasim30/30min",
+    external: true,
   },
   {
     number: "03",
@@ -93,7 +95,8 @@ const caseStudies: CaseStudy[] = [
       { name: "CurvyEgg", url: "https://curvyegg.com/" },
     ],
     ctaLabel: "Need a SaaS or web app? Book a Discovery Call",
-    ctaHref: "#contact",
+    ctaHref: "https://calendly.com/afzalqasim30/30min",
+    external: true,
   },
   {
     number: "05",
@@ -110,7 +113,8 @@ const caseStudies: CaseStudy[] = [
     stack: ["FHIR R4", "TypeScript", "NestJS", "PostgreSQL", "X12", "Stripe", "Webhooks"],
     note: "Proof of senior integration skill. Main client offer is SaaS, ERP and AI Integrations.",
     ctaLabel: "Need reliable integrations? Book a Discovery Call",
-    ctaHref: "#contact",
+    ctaHref: "https://calendly.com/afzalqasim30/30min",
+    external: true,
   },
 ];
 
@@ -270,6 +274,8 @@ export default function Projects() {
                       )}
                       <a
                         href={cs.ctaHref}
+                        target={cs.external ? "_blank" : undefined}
+                        rel={cs.external ? "noopener noreferrer" : undefined}
                         className={
                           cs.liveDemoUrl
                             ? "inline-flex items-center justify-center gap-2 px-4 py-3 text-cyan-400 hover:text-cyan-300 text-sm font-semibold transition-colors"

@@ -150,7 +150,9 @@ export default function Services() {
                     Delivery: <span className="text-slate-200">{s.delivery}</span>
                   </div>
                   <a
-                    href="#contact"
+                    href="https://calendly.com/afzalqasim30/30min"
+                    target="_blank"
+                    rel="noopener noreferrer"
                     className={`flex items-center gap-1.5 text-sm font-semibold ${a.text} hover:opacity-80 transition-opacity`}
                   >
                     Book a Discovery Call

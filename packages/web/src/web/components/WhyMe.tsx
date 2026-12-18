@@ -97,7 +97,9 @@ export default function WhyMe() {
 
           <div className="fade-in">
             <a
-              href="#contact"
+              href="https://calendly.com/afzalqasim30/30min"
+              target="_blank"
+              rel="noopener noreferrer"
               className="shine-btn inline-flex items-center gap-2 px-6 py-3 bg-violet-600 hover:bg-violet-500 text-white font-semibold rounded-xl transition-all duration-200 shadow-lg shadow-violet-500/20 text-sm"
             >
               Book a Discovery Call

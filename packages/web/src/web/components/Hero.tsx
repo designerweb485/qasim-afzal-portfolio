@@ -129,7 +129,9 @@ export default function Hero() {
             {/* CTA buttons */}
             <div className="flex flex-wrap items-center gap-4 mb-6">
               <a
-                href="#contact"
+                href="https://calendly.com/afzalqasim30/30min"
+                target="_blank"
+                rel="noopener noreferrer"
                 className="shine-btn btn-glow group flex items-center gap-2 px-7 py-3.5 bg-violet-600 hover:bg-violet-500 text-white font-semibold rounded-xl transition-all duration-200 shadow-lg shadow-violet-500/20"
               >
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="group-hover:rotate-12 transition-transform">
