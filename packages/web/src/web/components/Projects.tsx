@@ -16,6 +16,8 @@ interface CaseStudy {
   ctaLabel: string;
   ctaHref: string;
   external?: boolean;
+  liveDemoUrl?: string;
+  githubUrl?: string;
   clientLinks?: Array<{ name: string; url: string }>;
 }
 
@@ -39,18 +41,21 @@ const caseStudies: CaseStudy[] = [
   },
   {
     number: "02",
-    title: "AI WhatsApp Order Extraction Demo",
-    badge: "DEMO SCREEN • NOT A LIVE PRODUCT",
-    badgeStyle: "text-orange-400 bg-orange-400/10 border-orange-400/20",
+    title: "AI WhatsApp Order Extraction",
+    badge: "Live demo, sample data",
+    badgeStyle: "text-emerald-400 bg-emerald-400/10 border-emerald-400/20",
     problem:
       "Orders come on WhatsApp. Staff manually reads messages and enters customer, items, quantity and total.",
     solution:
-      "AI extracts customer, items, quantity and total from WhatsApp order. Human confirms before saving. System records clean order data.",
-    result: "Faster order entry, less manual mistake, clear approval flow.",
-    stack: ["AI Integration", "OpenAI API", "Business Automation", "ERP"],
+      "AI extracts customer, items, quantity, price and total from WhatsApp order. Human confirms before saving. System records clean order data.",
+    result:
+      "Working live demo with sample data, human approval, saved orders and clear audit trail.",
+    stack: ["Next.js", "TypeScript", "Gemini API", "Tailwind CSS", "Vercel"],
     image: "/images/ai-whatsapp-demo.jpg",
     imageAlt: "AI WhatsApp order extraction demo showing AI prepares, human confirms, system records",
-    note: "Demo screen. Concept workflow showcase — not a live product.",
+    note: "Demo uses sample WhatsApp order text. In production, WhatsApp Business API webhook sends orders automatically.",
+    liveDemoUrl: "https://ai-whatsapp-order-extraction.vercel.app/",
+    githubUrl: "https://github.com/designerweb485/ai-whatsapp-order-extraction",
     ctaLabel: "Want AI in your workflow? Book a Discovery Call",
     ctaHref: "#contact",
   },
@@ -186,7 +191,7 @@ export default function Projects() {
                       </span>
                     </button>
                     {cs.note && (
-                      <p className="mt-3 text-xs font-mono text-orange-300/90">
+                      <p className="mt-3 text-xs font-mono text-slate-300/90">
                         Note: {cs.note}
                       </p>
                     )}
@@ -236,15 +241,47 @@ export default function Projects() {
                       ))}
                     </div>
 
-                    <a
-                      href={cs.ctaHref}
-                      className="shine-btn inline-flex items-center gap-2 px-5 py-3 bg-violet-600 hover:bg-violet-500 text-white text-sm font-semibold rounded-xl transition-all duration-200 shadow-lg shadow-violet-500/20"
-                    >
-                      {cs.ctaLabel}
-                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                        <path d="M5 12h14M12 5l7 7-7 7"/>
-                      </svg>
-                    </a>
+                    <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3">
+                      {cs.liveDemoUrl && (
+                        <a
+                          href={cs.liveDemoUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="shine-btn inline-flex items-center justify-center gap-2 px-5 py-3 bg-gradient-to-r from-violet-600 to-cyan-600 hover:from-violet-500 hover:to-cyan-500 text-white text-sm font-semibold rounded-xl transition-all duration-200 shadow-lg shadow-violet-500/20"
+                        >
+                          Try Live Demo
+                          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                            <path d="M7 17L17 7M7 7h10v10" />
+                          </svg>
+                        </a>
+                      )}
+                      {cs.githubUrl && (
+                        <a
+                          href={cs.githubUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center justify-center gap-2 px-5 py-3 bg-white/5 hover:bg-white/10 border border-white/12 hover:border-cyan-400/40 text-slate-200 text-sm font-semibold rounded-xl transition-all duration-200"
+                        >
+                          View GitHub
+                          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                            <path d="M7 17L17 7M7 7h10v10" />
+                          </svg>
+                        </a>
+                      )}
+                      <a
+                        href={cs.ctaHref}
+                        className={
+                          cs.liveDemoUrl
+                            ? "inline-flex items-center justify-center gap-2 px-4 py-3 text-cyan-400 hover:text-cyan-300 text-sm font-semibold transition-colors"
+                            : "shine-btn inline-flex items-center justify-center gap-2 px-5 py-3 bg-violet-600 hover:bg-violet-500 text-white text-sm font-semibold rounded-xl transition-all duration-200 shadow-lg shadow-violet-500/20"
+                        }
+                      >
+                        {cs.ctaLabel}
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                          <path d="M5 12h14M12 5l7 7-7 7"/>
+                        </svg>
+                      </a>
+                    </div>
                   </div>
                 </div>
               </div>
